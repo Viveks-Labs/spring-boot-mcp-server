@@ -1,0 +1,26 @@
+# Active with --spring.profiles.active=stdio: Claude Desktop starts this app and talks to it through
+# standard input and output. Nothing else may be printed there, or the messages get mixed up.
+spring:
+  main:
+    # No web server is needed.
+    web-application-type: none
+    banner-mode: "off"
+  ai:
+    mcp:
+      server:
+        stdio: true
+
+logging:
+  # Print nothing to the console.
+  threshold:
+    console: "OFF"
+  # Write the log to the shared folder set in application.yml (root + file-folder).
+  # When you run from Eclipse, the log appears in the Console instead.
+  file:
+    name: ${app.files.root}/${app.files.file-folder}/mcp-task-server.log
+  # Start a new file at 500KB, so Claude can always read the current one. Older files are zipped
+  # next to it and deleted after 7 days.
+  logback:
+    rollingpolicy:
+      max-file-size: 500KB
+      max-history: 7

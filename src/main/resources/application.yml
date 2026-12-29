@@ -1,0 +1,93 @@
+# Settings for the app.
+# ${NAME:default} means: use the environment variable NAME if it is set, otherwise the default.
+
+app:
+  # ---- File reading: change these to suit you, then rebuild the jar ----
+  files:
+    # The folder Claude can read is root + file-folder, including its subfolders.
+    # Nothing outside it can be read.
+    #
+    # The log file, mcp-task-server.log, is written to this folder too.
+    #
+    # root: any existing location on this computer. Use forward slashes on every system.
+    #
+    #   A fixed location:
+    #     Windows   C:/  or  D:/work  or  D:/data
+    #     Mac       /Users/yourname/work  or  /Users/Shared
+    #     Linux     /opt/data
+    #
+    #   Or ${user.home}, which is your home folder on any system:
+    #     Windows   C:/Users/yourname
+    #     Mac       /Users/yourname
+    #     Linux     /home/yourname
+    root: ${user.home}
+
+    # file-folder: the folder's name inside root. Subfolders work too, such as work/mcp-files.
+    file-folder: mcp-files
+
+    # The largest file that can be read.
+    max-file-size: 1MB
+    # The most files list_files returns.
+    max-files: 500
+
+  # Adds three sample tasks when the task list is empty.
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+
+  # Only used over HTTP, not when Claude Desktop starts the app.
+  mcp:
+    security:
+      # A password you make up. Clients must send it when it is set. Don't write a real key here.
+      api-key: ${MCP_API_KEY:}
+      # Websites allowed to call the server from a browser, separated by commas.
+      allowed-origins: ${MCP_ALLOWED_ORIGINS:}
+
+# The web server, for HTTP mode. 127.0.0.1 means only this computer can connect.
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: mcp-task-server
+
+  ai:
+    mcp:
+      server:
+        # STREAMABLE is the current way to run MCP over HTTP.
+        protocol: STREAMABLE
+        # SYNC means the tools are ordinary Java methods.
+        type: SYNC
+        name: task-server
+        version: 1.0.0
+        # Sent to Claude when it connects, to explain how the tools fit together.
+        instructions: >-
+          Manages the user's to-do list. Call list_tasks to find a task's id before
+          updating or deleting it, and confirm with the user before deleting.
+          Also reads text files from one shared folder: call list_files, then read_file.
+        streamable-http:
+          mcp-endpoint: /mcp
+
+  # The database for the to-do tasks.
+  #   file:~/...        saves it in the .mcp-task-server folder in your home folder, so tasks are
+  #                     kept after a restart.
+  #   AUTO_SERVER=TRUE  lets the copy started by Claude Desktop and the copy started from Eclipse
+  #                     use it at the same time.
+  datasource:
+    url: jdbc:h2:file:~/.mcp-task-server/tasks;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+
+  # The H2 Console shows the database in a browser. It works only when you start the app yourself,
+  # for example from Eclipse, because Claude Desktop runs it without a web server.
+  # Open http://localhost:8080/h2-console and enter the datasource url and username above.
+  # For development only: it can change and delete data.
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:true}
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      # Creates the tasks table automatically.
+      ddl-auto: update
+    open-in-view: false
