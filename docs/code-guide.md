@@ -11,6 +11,7 @@ This page explains how the code works, and how to build your own MCP server from
 - [Add your own tool](#add-your-own-tool)
 - [Tools, resources and prompts](#tools-resources-and-prompts)
 - [The two settings files](#the-two-settings-files)
+- [Where each library is used](#where-each-library-is-used)
 
 ## Build an MCP server in four steps
 
@@ -212,6 +213,21 @@ Both are in `src/main/resources`:
 - **`application.yml`** has the main settings: the shared folder, the database and the web server. It is always used.
 - **`application-stdio.yml`** has the extra settings for Claude Desktop. It turns the web server off, stops the app
   from printing anything, and sends the log to a file. It is used only with `--spring.profiles.active=stdio`.
+
+## Where each library is used
+
+| Library | Used in | For |
+|---|---|---|
+| Spring Boot | `McpTaskServerApplication`, `AppConfig`, `FileProperties`, `McpSecurityProperties` | Starting the app, and reading the settings from `application.yml` |
+| Spring AI MCP Server | `FileTools`, `TaskTools`, `TaskResources`, `TaskPrompts` | Turning Java methods into tools, resources and prompts, with annotations such as `@McpTool` |
+| MCP Java SDK | `TaskPrompts`, `TryServer`, `McpServerIntegrationTest` | The MCP messages, and the client that tests the server. Comes with Spring AI. |
+| Spring Web MVC | `McpEndpointSecurityFilter`, `McpSecurityConfig` | The web server in HTTP mode, and checking the key |
+| Spring Data JPA | `Task`, `TaskRepository`, `TaskService` | Saving and finding tasks |
+| H2 | No code needed | The database, set in `application.yml` |
+| H2 Console | No code needed | The database page at `/h2-console` |
+| Jackson | `TaskResources` | Turning tasks into JSON |
+| SLF4J, Logback | `ToolLog` | Writing the log |
+| JUnit, AssertJ, Spring Boot Test | `src/test` | The automated tests |
 
 ---
 
