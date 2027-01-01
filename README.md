@@ -1,12 +1,19 @@
 # Spring Boot MCP Server
 
+[![CI](https://github.com/Viveks-Labs/spring-boot-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Viveks-Labs/spring-boot-mcp-server/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Viveks-Labs/spring-boot-mcp-server?label=release&color=blue)](https://github.com/Viveks-Labs/spring-boot-mcp-server/releases)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.md)
+[![Java 17 or newer](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)](docs/setup-local.md)
+[![Spring Boot 4.2.1](https://img.shields.io/badge/Spring%20Boot-4.2.1-6DB33F?logo=springboot&logoColor=white)](pom.xml)
+[![Spring AI 2.1.1](https://img.shields.io/badge/Spring%20AI-2.1.1-6DB33F?logo=spring&logoColor=white)](pom.xml)
+
 **A simple reference project that shows how to build an MCP server with Java and Spring Boot, and how to
 use it from Claude Desktop.**
 
 Download it, run it on your own computer, see Claude call your Java code, then replace the examples with
 your own tools.
 
-By [Vivek's Labs](https://vivek.id). Free to use under the [MIT License](LICENSE.md).
+By [Vivek's Labs](https://vivek.id). Free to use under the [Apache License 2.0](LICENSE.md).
 
 ![Claude reading a text file through this server](docs/images/claude-read-file.png)
 
@@ -230,11 +237,10 @@ Whenever you get stuck: [Troubleshooting](docs/troubleshooting.md).
 
 ## License and contributing
 
-This project is open source under the [MIT License](LICENSE.md). You may use, change and share it, including
-in commercial work, as long as you keep the copyright notice.
+This project is open source under the [Apache License 2.0](LICENSE.md). You may use, change and share it, including
+in commercial work. If you share it, include the license and the [NOTICE](NOTICE) file, and say which files you changed.
 
-The Maven wrapper scripts (`mvnw` and `mvnw.cmd`) come from the Apache Software Foundation and keep their own
-Apache License 2.0.
+The Maven wrapper scripts (`mvnw` and `mvnw.cmd`) come from the Apache Software Foundation, under the same license.
 
 Ideas and fixes are welcome. See [Contributing](CONTRIBUTING.md).
 

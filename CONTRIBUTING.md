@@ -38,4 +38,4 @@ Remove passwords, keys and personal information from anything you paste.
 
 ## License
 
-By contributing, you agree that your work is shared under the project's [MIT License](LICENSE.md).
+By contributing, you agree that your work is shared under the project's [Apache License 2.0](LICENSE.md).

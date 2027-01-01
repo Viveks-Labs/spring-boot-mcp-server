@@ -1,0 +1,29 @@
+# Builds the project and runs the tests on GitHub after every upload and for every pull request.
+# The result is shown by the CI badge in README.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# This workflow only needs to read the code.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ["17", "21"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Build and test
+        run: mvn -B verify
