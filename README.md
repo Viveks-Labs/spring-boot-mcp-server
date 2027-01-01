@@ -1,7 +1,6 @@
 # Spring Boot MCP Server
 
 [![CI](https://github.com/Viveks-Labs/spring-boot-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Viveks-Labs/spring-boot-mcp-server/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Viveks-Labs/spring-boot-mcp-server?label=release&color=blue)](https://github.com/Viveks-Labs/spring-boot-mcp-server/releases)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.md)
 [![Java 17 or newer](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)](docs/setup-local.md)
 [![Spring Boot 4.2.1](https://img.shields.io/badge/Spring%20Boot-4.2.1-6DB33F?logo=springboot&logoColor=white)](pom.xml)
